@@ -1,0 +1,14 @@
+package com.learning.enrollment_service.repository;
+
+import com.learning.enrollment_service.entity.Enrollment;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public interface EnrollmentRepository extends JpaRepository<Enrollment, Long> {
+    List<Enrollment> findByUserId(Long userId);
+    List<Enrollment> findByCourseId(Long courseId);
+    List<Enrollment> findByClassroomId(Long classroomId);
+}
